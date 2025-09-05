@@ -1,0 +1,95 @@
+---
+title: "Lab03"
+output: html_document
+date: "2025-09-05"
+author: Ria Vittal
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+
+
+## Including Plots
+
+You can also embed plots, for example:
+
+
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+```{r load packages}
+
+# use the library function to load dplyr, tidyr, palmerpenguins, and ggplot2
+
+library(tidyverse)
+
+```
+
+```{r}
+socialMedia <- read_csv("socialMediaAddiction.csv")
+glimpse(socialMedia)
+
+```
+```{r}
+socialMedia %>%
+  ggplot(mapping = aes(x=Sleep_Hours_Per_Night)) +
+  geom_histogram()
+
+socialMedia %>%
+  ggplot(mapping = aes(x=Avg_Daily_Usage_Hours)) +
+  geom_histogram()
+```
+```
+The distribution of the sleep hours per night is approximately normal. This variable possibly has this shape because of a large portion of the sample shares similar hours per sleep (around 7 hours +/- 1 hour) with some of the sample points experiencing more than average or less than average hours of sleep.
+
+The distribution of average daily usage hours is approximately normal. This variable likely has that distribution due to numerous random case scenarios that cause the curves on each side, and a majority of the sample having an average usage of 4-6 hours.
+```
+```
+I would likely use a scatterplot to visualize a correlational relationship between social media usage and hours of sleep. On the x axis, I would put hours of sleep, and on the y axis, I would put social media usage. Both are quantitative that can be plotted on a scatterplot, both the x and y axis.
+```
+```{r}
+socialMedia %>%
+  ggplot(mapping=aes(x=Sleep_Hours_Per_Night, y=Avg_Daily_Usage_Hours))+
+  geom_point()
+```
+```
+As the hours of sleep per night increase, the average daily social media usage tends to decrease.
+```
+
+```
+I would use a box plot as there is one quantiative variable that can be separated by categorical variable. On the x axis would be the different social media apps - categorical variable-, and on the y axis would be average usage hours - quantitative variable
+```
+
+```{r}
+
+socialMedia %>%
+  ggplot(mapping = aes(x=Most_Used_Platform,y=Avg_Daily_Usage_Hours))+
+  geom_boxplot() 
+
+```
+```
+While Linkedin is the platform with the least amount of social media usage, Whatsapp, Tiktok, and Instagram are the top platforms with the most social media usage hours.
+```
+```
+Does the relationship between average daily usage hours and academic level vary by relationship status?
+```
+```
+I plan on using a box plot for this question as I would put a categorical variable on the x-axis (academic level) and quantitative variable on the y axis (average daily usage hours). The relationship status will then be displayed with the multi panel plot fature using "facet_wrap" feature as it is a categorical variable as well. This is to be able to group not only in individual box plot colums, but also panels to consider the third variable.
+```
+```{r}
+socialMedia %>%
+  ggplot(mapping = aes(x=Academic_Level,y=Avg_Daily_Usage_Hours))+
+  geom_boxplot()+
+  facet_wrap(~Relationship_Status)
+```
+```
+While high school subjects shared commong social media usage levels, regardless of relationship status, undergraduate subjects experiences slightly less social media usage when single compared to being in a relationship.
+```
